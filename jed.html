@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IT112 - Student Profile</title>
+
+    <style>
+       * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background-color: #eaf4ff;
+    color: #263849;
+}
+
+/* HEADER */
+header {
+    background: linear-gradient(135deg, #1565c0, #42a5f5);
+    color: white;
+    text-align: center;
+    padding: 35px;
+}
+
+header h1 {
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+}
+
+/* NAVIGATION */
+nav {
+    background-color: #0d47a1;
+    text-align: center;
+    padding: 17px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 12px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #80d8ff;
+    text-shadow: 0 0 10px #80d8ff;
+}
+
+/* SECTIONS */
+section {
+    background-color: white;
+    margin: 25px auto;
+    padding: 28px;
+    width: 85%;
+    max-width: 900px;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(21, 101, 192, 0.18);
+    border-left: 5px solid #2196f3;
+    transition: 0.3s;
+}
+
+section:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(21, 101, 192, 0.25);
+}
+
+h2 {
+    color: #1565c0;
+    margin-bottom: 18px;
+    border-bottom: 2px solid #90caf9;
+    padding-bottom: 8px;
+}
+
+/* PROFILE */
+.profile {
+    text-align: center;
+}
+
+.profile img {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 5px solid #2196f3;
+    margin-bottom: 15px;
+    box-shadow: 0 0 15px #90caf9;
+}
+
+.profile h3 {
+    color: #0d47a1;
+    margin-bottom: 10px;
+}
+
+.profile p {
+    margin: 7px;
+}
+
+/* SOURCE CODE */
+pre {
+    background-color: #102a43;
+    color: #e3f2fd;
+    padding: 20px;
+    border-radius: 10px;
+    overflow-x: auto;
+    font-size: 14px;
+    line-height: 1.6;
+    border: 2px solid #42a5f5;
+}
+
+/* OUTPUT */
+.output img {
+    width: 100%;
+    max-width: 650px;
+    border: 3px solid #2196f3;
+    border-radius: 10px;
+    display: block;
+    margin: 20px auto;
+    box-shadow: 0 4px 12px #bbdefb;
+}
+
+.output p {
+    line-height: 1.6;
+}
+
+/* FOOTER */
+footer {
+    background: linear-gradient(135deg, #0d47a1, #1976d2);
+    color: white;
+    text-align: center;
+    padding: 25px;
+    margin-top: 30px;
+    line-height: 1.8;
+}
+
+/* RESPONSIVE DESIGN */
+@media (max-width: 600px) {
+    section {
+        width: 92%;
+        padding: 20px;
+    }
+
+    nav a {
+        display: inline-block;
+        margin: 7px;
+    }
+
+    header h1 {
+        font-size: 23px;
+    }
+
+    pre {
+        font-size: 12px;
+    }
+}
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>MY IT112 PROFILE WEBSITE</h1>
+        <p>Computer Programming 1 | Website Development</p>
+    </header>
+
+    <nav>
+        <a href="#profile">Profile</a>
+        <a href="#problem">Situation Problem</a>
+        <a href="#code">Source Code</a>
+        <a href="#output">Program Output</a>
+    </nav>
+
+    <!-- STUDENT PROFILE -->
+    <section id="profile" class="profile">
+        <h2>Student Profile</h2>
+
+        <img src="/Users/macbookpro/Downloads/jed.jpg" alt="Student Profile Picture">
+
+        <h3>Jed D. Puga</h3>
+        <p><b>Student ID:</b> 2026306720</p>
+        <p><b>Section:</b> BSIT-1A</p>
+        <p><b>Course:</b> Bachelor of Science in Information Technology</p>
+    </section>
+
+    <!-- SITUATION PROBLEM -->
+    <section id="problem">
+        <h2>Assigned Situation Problem</h2>
+
+        <p>
+            A teacher records the attendance scores of 10 students.
+            Create a program that analyzes the scores and counts
+            how many students obtained 90 or above.
+        </p>
+    </section>
+
+    <!-- C SOURCE CODE -->
+    <section id="code">
+        <h2>C Source Code</h2>
+
+<pre>
+#include &lt;stdio.h&gt;
+
+int main() {
+    int scores[10];
+    int total = 0;
+    int highest, lowest;
+    int count = 0;
+    float average;
+
+    printf("ENTER ATTENDANCE SCORES OF 10 STUDENTS\n");
+
+    for (int i = 0; i &lt; 10; i++) {
+        printf("Student %d: ", i + 1);
+        scanf("%d", &amp;scores[i]);
+
+        total = total + scores[i];
+
+        if (i == 0) {
+            highest = scores[i];
+            lowest = scores[i];
+        } else {
+            if (scores[i] &gt; highest) {
+                highest = scores[i];
+            }
+
+            if (scores[i] &lt; lowest) {
+                lowest = scores[i];
+            }
+        }
+
+        if (scores[i] &gt;= 90) {
+            count++;
+        } else {
+            count = count;
+        }
+    }
+
+    average = total / 10.0;
+
+    printf("\n========== RESULTS ==========\n");
+
+    printf("Attendance Scores: ");
+    for (int i = 0; i &lt; 10; i++) {
+        printf("%d ", scores[i]);
+    }
+
+    printf("\nTotal: %d", total);
+    printf("\nAverage: %.2f", average);
+    printf("\nHighest Score: %d", highest);
+    printf("\nLowest Score: %d", lowest);
+    printf("\nStudents with scores 90 or above: %d\n", count);
+
+    return 0;
+}
+</pre>
+    </section>
+
+    <!-- PROGRAM OUTPUT -->
+    <section id="output" class="output">
+        <h2>Program Output</h2>
+
+        <p>
+            Below is the screenshot of the actual program execution.
+        </p>
+
+        <img src="/Users/macbookpro/Downloads/jed puga.jpg" alt="Screenshot of C program output">
+
+        <p style="text-align:center;">
+            <b>Result:</b> 4 students obtained 90 or above.
+        </p>
+    </section>
+
+    <footer>
+        <p>IT112 - Computer Programming 1</p>
+        <p>BSIT-1A | Individual Profile Website</p>
+        <p>© 2026 All Rights Reserved</p>
+    </footer>
+
+</body>
+</html>
