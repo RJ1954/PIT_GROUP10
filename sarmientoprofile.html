@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rhea Jev D. Sarmiento | Profile</title>
+    <style>
+        :root {
+            --espresso: #3e2723;
+            --coffee: #5d4037;
+            --mocha: #8d6e63;
+            --latte: #d7ccc8;
+            --cream: #f5efe6;
+            --paper: #fffaf3;
+            --gold: #c8a27a;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--cream);
+            color: var(--espresso);
+            line-height: 1.6;
+        }
+
+        nav {
+            background: var(--espresso);
+            padding: 14px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        nav .brand {
+            color: var(--gold);
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 18px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: var(--latte);
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: color 0.2s;
+        }
+
+        nav a:hover {
+            color: var(--gold);
+        }
+
+        header.hero {
+            background: linear-gradient(135deg, var(--espresso), var(--coffee) 60%, var(--mocha));
+            color: var(--cream);
+            text-align: center;
+            padding: 60px 20px 90px;
+        }
+
+        header.hero .subject {
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-size: 0.8rem;
+            color: var(--gold);
+            margin-bottom: 8px;
+        }
+
+        header.hero h1 {
+            font-size: 2.2rem;
+            margin-bottom: 6px;
+        }
+
+        header.hero p {
+            color: var(--latte);
+        }
+
+        main {
+            max-width: 900px;
+            margin: -60px auto 40px;
+            padding: 0 20px;
+        }
+
+        .card {
+            background: var(--paper);
+            border-radius: 14px;
+            box-shadow: 0 6px 20px rgba(62, 39, 35, 0.15);
+            padding: 30px;
+            margin-bottom: 28px;
+            border-top: 5px solid var(--mocha);
+        }
+
+        .card h2 {
+            color: var(--coffee);
+            font-size: 1.4rem;
+            margin-bottom: 18px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid var(--latte);
+        }
+
+        .profile {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .profile img {
+            width: 190px;
+            height: 190px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 6px solid var(--mocha);
+            box-shadow: 0 4px 14px rgba(62, 39, 35, 0.3);
+            background: var(--latte);
+        }
+
+        .info {
+            flex: 1;
+            min-width: 240px;
+        }
+
+        .info table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .info th,
+        .info td {
+            text-align: left;
+            padding: 10px 12px;
+            border-bottom: 1px solid var(--latte);
+        }
+
+        .info th {
+            color: var(--mocha);
+            width: 38%;
+            font-weight: 600;
+        }
+
+        .info td {
+            font-weight: 500;
+        }
+
+        .problem {
+            background: var(--cream);
+            border-left: 5px solid var(--gold);
+            padding: 16px 20px;
+            border-radius: 6px;
+            font-size: 1.05rem;
+        }
+
+        pre {
+            background: var(--espresso);
+            color: #f1e4d3;
+            padding: 20px;
+            border-radius: 10px;
+            overflow-x: auto;
+            font-family: Consolas, "Courier New", monospace;
+            font-size: 0.9rem;
+            line-height: 1.5;
+            border: 1px solid var(--coffee);
+        }
+
+        .output-box {
+            text-align: center;
+        }
+
+        .output-box img {
+            max-width: 100%;
+            border-radius: 10px;
+            border: 3px solid var(--mocha);
+            box-shadow: 0 4px 14px rgba(62, 39, 35, 0.25);
+        }
+
+        .caption {
+            margin-top: 10px;
+            color: var(--mocha);
+            font-size: 0.9rem;
+        }
+
+        .back-link {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .back-link a {
+            display: inline-block;
+            background: var(--coffee);
+            color: var(--cream);
+            text-decoration: none;
+            padding: 12px 28px;
+            border-radius: 30px;
+            font-weight: 600;
+            transition: background 0.2s;
+        }
+
+        .back-link a:hover {
+            background: var(--espresso);
+        }
+
+        footer {
+            background: var(--espresso);
+            color: var(--latte);
+            text-align: center;
+            padding: 20px;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 600px) {
+            header.hero h1 {
+                font-size: 1.6rem;
+            }
+
+            .profile {
+                justify-content: center;
+                text-align: center;
+            }
+
+            .card {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <span class="brand">IT 112 | PROFILE</span>
+        <ul>
+            <li><a href="#profile">Profile</a></li>
+            <li><a href="#problem">Problem</a></li>
+            <li><a href="#code">Source Code</a></li>
+            <li><a href="#output">Output</a></li>
+            <li><a href="#">Group Website</a></li>
+        </ul>
+    </nav>
+
+    <header class="hero">
+        <p class="subject">IT 112 &ndash; Computer Programming 1</p>
+        <h1>Rhea Jev D. Sarmiento</h1>
+        <p>BSIT-1A &bull; Individual Profile Website</p>
+    </header>
+
+    <main>
+
+        <section class="card" id="profile">
+            <h2>Student Profile</h2>
+            <div class="profile">
+                <img src="https://scontent.fcgy1-1.fna.fbcdn.net/v/t39.30808-6/699479869_950256454307001_7175683144088109082_n.jpg?stp=dst-jpg_tt6&cstp=mx715x720&ctp=s715x720&_nc_cat=106&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=6ee11a&_nc_eui2=AeHe8OPdZ0ROpz59_aqJA9NFqKNy37JVXT-oo3LfslVdPzaOLZ1MYDiYnFt3Wx2IUfqkksvhgEuHXr_f_pzynX1o&_nc_ohc=7PHhcQPcnXsQ7kNvwFMEU6Y&_nc_oc=Adq67Xv89KXShDHm_NIgYhMY9gdG7kQIZsvAQIf45hDqy_lm9O7mgVioEQaGyHvOIjo&_nc_zt=23&_nc_ht=scontent.fcgy1-1.fna&_nc_gid=LunTR9sDgrkn62eRhloBzA&_nc_ss=7b3a8&oh=00_AQXzP8E4rCceswbBj8Cve5baZ-H1Gm_tLCDj_LBG97cAIw&oe=6B2D1D07"
+                     alt="Profile picture of Rhea Jev D. Sarmiento">
+                <div class="info">
+                    <table>
+                        <tr>
+                            <th>Full Name</th>
+                            <td>Rhea Jev D. Sarmiento</td>
+                        </tr>
+                        <tr>
+                            <th>Student ID</th>
+                            <td>2026306718</td>
+                        </tr>
+                        <tr>
+                            <th>Section</th>
+                            <td>BSIT-1A</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section class="card" id="problem">
+            <h2>Assigned Situation Problem</h2>
+            <p class="problem">
+                A teacher records the examination scores of 10 students. Create a program that analyzes the scores and counts how many students obtained a score of 75 or above.
+            </p>
+        </section>
+
+        <section class="card" id="code">
+            <h2>C Source Code</h2>
+<pre>#include &lt;stdio.h&gt;
+
+int main()
+{
+    float scores[10];
+    float total = 0, average, highest, lowest;
+    float target = 75;
+    int count = 0;
+    int i;
+
+    printf("Enter the examination scores of 10 students:\n");
+    for (i = 0; i &lt; 10; i++)
+    {
+        printf("Student %d: ", i + 1);
+        scanf("%f", &amp;scores[i]);
+    }
+
+    highest = scores[0];
+    lowest = scores[0];
+
+    for (i = 0; i &lt; 10; i++)
+    {
+        total = total + scores[i];
+
+        if (scores[i] &gt; highest)
+        {
+            highest = scores[i];
+        }
+
+        if (scores[i] &lt; lowest)
+        {
+            lowest = scores[i];
+        }
+
+        if (scores[i] &gt;= target)
+        {
+            count++;
+        }
+    }
+
+    average = total / 10;
+
+    printf("\n===== STUDENT SCORES =====\n");
+    for (i = 0; i &lt; 10; i++)
+    {
+        printf("Student %d: %.2f", i + 1, scores[i]);
+        if (scores[i] &gt;= target)
+        {
+            printf("  (Met target)\n");
+        }
+        else
+        {
+            printf("  (Below target)\n");
+        }
+    }
+
+    printf("\n===== SUMMARY =====\n");
+    printf("Total score    : %.2f\n", total);
+    printf("Average score  : %.2f\n", average);
+    printf("Highest score  : %.2f\n", highest);
+    printf("Lowest score   : %.2f\n", lowest);
+    printf("Students with a score of %.0f or above: %d\n", target, count);
+
+    return 0;
+}</pre>
+        </section>
+
+        <section class="card output-box" id="output">
+            <h2>Program Output</h2>
+            <img src="https://scontent.fdvo2-2.fna.fbcdn.net/v/t1.15752-9/957153572_1725131885885875_6340001318457130563_n.png?stp=dst-png&cstp=mx763x840&ctp=s763x840&_nc_cat=104&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=9f807c&_nc_eui2=AeHq20G6kXnqySA80xn1gpTHwgeupG9vxF3CB66kb2_EXcXnRl7lpz9qE_L3lUpG0R5BhjVg9u2cyBNJRCRWOdLE&_nc_ohc=sR7vO_y2hUIQ7kNvwF28qf9&_nc_oc=AdqHPd3n5wyxY1PhvS8PFc8xWqq4mMlYmUaxv8Y6rFPCDkgWY7dXf6xwyO3uQ7qKOCg&_nc_zt=23&_nc_ht=scontent.fdvo2-2.fna&_nc_ss=7b3a8&oh=03_Q7cD7AEAAFSWN7SJ3FKDsKTTvIjsPLfmeJ6Aa82aDxhSgYCnIg&oe=6B4EA4FC"
+                 alt="Screenshot of the C program output">
+            <p class="caption">Screenshot of the actual program execution</p>
+        </section>
+
+        <div class="back-link">
+            <a href="#">&larr; Back to Group Website</a>
+        </div>
+
+    </main>
+
+    <footer>
+        &copy; 2026 Rhea Jev D. Sarmiento &bull; BSIT-1A &bull; IT 112 &ndash; Computer Programming 1
+    </footer>
+
+</body>
+</html>
