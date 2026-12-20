@@ -1,0 +1,343 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Profile Website</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f5eee8;
+            color: #333;
+            line-height: 1.7;
+        }
+
+        header {
+            background-color: #6d1f32;
+            color: white;
+            text-align: center;
+            padding: 30px 15px;
+        }
+
+        header h1 {
+            font-size: 30px;
+            margin-bottom: 5px;
+        }
+
+        header p {
+            font-size: 14px;
+            color: #f0dfe0;
+        }
+
+        nav {
+            background-color: #481522;
+            text-align: center;
+            padding: 15px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 15px;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #e6c28b;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        .section {
+            background-color: white;
+            margin-bottom: 25px;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.07);
+        }
+
+        .section h2 {
+            color: #6d1f32;
+            font-size: 23px;
+            border-bottom: 2px solid #e4c9b5;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+
+        .profile-info {
+            text-align: center;
+        }
+
+        .profile-info img {
+            width: 220px;
+            height: 220px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 6px solid #e4c9b5;
+            margin-bottom: 15px;
+        }
+
+        .profile-info p {
+            margin: 5px;
+            font-size: 16px;
+        }
+
+        .profile-info strong {
+            color: #6d1f32;
+        }
+
+        .problem {
+            background-color: #faf6f2;
+            padding: 22px;
+            border-left: 5px solid #6d1f32;
+            border-radius: 6px;
+        }
+
+        .problem h3 {
+            color: #6d1f32;
+            margin-bottom: 10px;
+        }
+
+        .problem p {
+            margin-bottom: 15px;
+        }
+
+        .code-box {
+            background-color: #29252a;
+            color: #f5eee8;
+            padding: 22px;
+            border-radius: 8px;
+            overflow-x: auto;
+        }
+
+        pre {
+            font-family: Consolas, monospace;
+            font-size: 13px;
+            line-height: 1.8;
+            white-space: pre;
+        }
+
+        .code-title {
+            color: #6d1f32;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .output {
+            text-align: center;
+        }
+
+        .output img {
+            width: 100%;
+            max-width: 650px;
+            height: auto;
+            border: 4px solid #e4c9b5;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+
+        .caption {
+            color: #777;
+            font-size: 13px;
+            margin-top: 10px;
+        }
+
+        footer {
+            background-color: #481522;
+            color: white;
+            text-align: center;
+            padding: 25px 15px;
+            margin-top: 35px;
+        }
+
+        footer p {
+            font-size: 13px;
+            margin: 4px;
+        }
+
+        @media screen and (max-width: 600px) {
+            header h1 {
+                font-size: 24px;
+            }
+
+            nav a {
+                display: inline-block;
+                margin: 5px 8px;
+            }
+
+            .section {
+                padding: 20px;
+            }
+
+            .section h2 {
+                font-size: 20px;
+            }
+
+            .profile-info img {
+                width: 180px;
+                height: 180px;
+            }
+
+            pre {
+                font-size: 11px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>MY PERSONAL WEBSITE</h1>
+        <p>Welcome to My Student Profile</p>
+    </header>
+
+    <nav>
+        <a href="#profile">Profile</a>
+        <a href="#problem">Situation Problem</a>
+        <a href="#code">C Source Code</a>
+        <a href="#output">Program Output</a>
+    </nav>
+
+    <div class="container">
+
+        <!-- STUDENT PROFILE -->
+        <section class="section" id="profile">
+            <h2>Student Profile</h2>
+
+            <div class="profile-info">
+
+                <img src="https://scontent.fceb6-7.fna.fbcdn.net/v/t39.30808-6/856844354_1091066193731747_1980665889000839661_n.avif?stp=dst-jpg_tt6&cstp=mx1536x1551&ctp=s1536x1551&_nc_cat=106&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=a5f93a&_nc_eui2=AeHbDv_GrK2X5GKJqDVL8f5DtHBXa7Y3MWa0cFdrtjcxZiWnDP5FClFoSE5W_daydpIpeK-9f1SWE11ncgUemURf&_nc_ohc=drrpVE0SDOMQ7kNvwGBTLI5&_nc_oc=Ado5RZ54xei2nYoM099kVuG-8gGgXnGPxxmFR__8sUvcODcCfXCn-TXwjuHxT3C_L_c&_nc_zt=23&_nc_ht=scontent.fceb6-7.fna&_nc_gid=GKpVPtFmPeKMOSy7nEaYIg&_nc_ss=7b3a8&oh=00_AQVOudmT33LmEGgWXrfI4jmlB_ZSjPxWkIBnH7pbs95MDg&oe=6B296830"
+                alt="Profile Picture">
+
+                <p><strong>Full Name:</strong> RJ P. Uba</p>
+                <p><strong>Student ID:</strong> 2026306696</p>
+                <p><strong>Section:</strong> BSIT-1A</p>
+
+            </div>
+        </section>
+
+        <!-- SITUATION PROBLEM -->
+        <section class="section" id="problem">
+            <h2>Assigned Situation Problem</h2>
+
+            <div class="problem">
+
+                <h3>Employee Performance Rating Analysis</h3>
+
+                <p>
+                    A company records the performance ratings of 10 employees.
+                    Create a program that analyzes the ratings and counts how
+                    many employees obtained a rating of 80 or above.
+                </p>
+
+              
+            </div>
+        </section>
+
+        <!-- C SOURCE CODE -->
+        <section class="section" id="code">
+            <h2>C Source Code</h2>
+
+            <p class="code-title">Complete C Program Source Code:</p>
+
+            <div class="code-box">
+<pre><code>#include &lt;stdio.h&gt;
+
+int main() {
+    int ratings[10];
+    int total = 0;
+    int highest, lowest;
+    int count = 0;
+    float average;
+
+    printf("EMPLOYEE PERFORMANCE RATING ANALYSIS\n");
+
+    for (int i = 0; i &lt; 10; i++) {
+        printf("Enter rating of employee %d: ", i + 1);
+        scanf("%d", &amp;ratings[i]);
+
+        total += ratings[i];
+
+        if (i == 0) {
+            highest = ratings[i];
+            lowest = ratings[i];
+        } else {
+            if (ratings[i] &gt; highest) {
+                highest = ratings[i];
+            }
+
+            if (ratings[i] &lt; lowest) {
+                lowest = ratings[i];
+            }
+        }
+
+        if (ratings[i] &gt;= 80) {
+            count++;
+        } else {
+            count = count;
+        }
+    }
+
+    average = total / 10.0;
+
+    printf("\n===== EMPLOYEE RESULTS =====\n");
+
+    printf("Ratings: ");
+
+    for (int i = 0; i &lt; 10; i++) {
+        printf("%d ", ratings[i]);
+    }
+
+    printf("\nTotal: %d", total);
+    printf("\nAverage: %.2f", average);
+    printf("\nHighest Rating: %d", highest);
+    printf("\nLowest Rating: %d", lowest);
+    printf("\nEmployees with ratings of 80 or above: %d\n", count);
+
+    return 0;
+}</code></pre>
+            </div>
+        </section>
+
+        <!-- PROGRAM OUTPUT -->
+        <section class="section output" id="output">
+            <h2>Program Output</h2>
+
+            <p>
+                The following screenshot shows the actual output of my
+                C program after successful execution.
+            </p>
+
+             <img src="https://scontent.fcgy1-3.fna.fbcdn.net/v/t39.30808-6/964425684_1143209498517416_3608659420516706626_n.jpg?stp=dst-jpg_tt6&cstp=mx562x633&ctp=s562x633&_nc_cat=105&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_eui2=AeGnIK08ukejHSrQtCzJiAKV7nQdD6ey6drudB0Pp7Lp2gp14y8ip_CbzEDvp3umoa2I-glSf5uwcFokCTChAa02&_nc_ohc=ZOJXYRQCKpoQ7kNvwFrvtxW&_nc_oc=AdpdUBEu1_8N_F6tBqNZBXzBhp885Rt-d_Q6fyWSdcK8lqe0yPR3RsBNO5ZdsGQtznk&_nc_zt=23&_nc_ht=scontent.fcgy1-3.fna&_nc_gid=WrqZbzCk8ZYm95GhqIHhTw&_nc_ss=7b3a8&oh=00_AQX1HOef9pqZcHQ86qDZnrg7uCi5V_Q9QJo5v8dVLXAkqA&oe=6B2D04C1"
+         alt="Actual Employee Performance Rating Analysis Output">
+
+
+            <p class="caption">Figure 1. Actual Program Output</p>
+        </section>
+
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <p><strong>INDIVIDUAL PROFILE WEBSITE</strong></p>
+        <p>Created by: RJ P. Uba</p>
+        <p>BSIT-1A | USTP Oroquieta Campus</p>
+        <p>2026</p>
+    </footer>
+
+</body>
+</html>
