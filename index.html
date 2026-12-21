@@ -1,12 +1,672 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BSIT-1A Group 10 | IT111 &amp; IT112 Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f5efe7;
+      --surface: #fffdf9;
+      --ink: #231812;
+      --muted: #5d4b3e;
+      --line: #e2d2be;
+      --brown: #70452b;
+      --brown-dark: #2e1b13;
+      --gold: #d6a76c;
+      --blue: #1565c0;
+      --blue-dark: #0d47a1;
+      --shadow: 0 12px 32px rgba(35, 24, 18, 0.09);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Plus Jakarta Sans", "Atkinson Hyperlegible", sans-serif;
+      background:
+        radial-gradient(900px 500px at 10% -5%, rgba(214, 167, 108, 0.25), transparent 60%),
+        radial-gradient(900px 500px at 95% 0%, rgba(21, 101, 192, 0.14), transparent 60%),
+        var(--bg);
+      color: var(--ink);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.65;
+    }
+    a { color: var(--brown); }
+    :focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(31, 18, 12, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 2px solid rgba(214, 167, 108, 0.45);
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #fff3e2;
+      font-weight: 800;
+      font-size: 14.5px;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      border: 0;
+      background: none;
+    }
+    .brand-dot {
+      width: 10px; height: 10px; border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 12px var(--gold);
+    }
+    .nav-group { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .nav-btn {
+      border: 1px solid rgba(255, 235, 208, 0.2);
+      background: rgba(255, 255, 255, 0.06);
+      color: #f7ead9;
+      font: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 7px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: 0.18s ease;
+    }
+    .nav-btn:hover { background: rgba(214, 167, 108, 0.22); color: #fff; }
+    .nav-btn.active { background: var(--gold); color: #24140c; border-color: var(--gold); }
+
+    .shell { flex: 1; width: min(1100px, calc(100% - 36px)); margin: 30px auto 48px; }
+    .view { display: none; animation: fadeIn 0.22s ease; }
+    .view.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+    .hero {
+      background: linear-gradient(135deg, #27160f 0%, #5c3721 52%, #13417a 100%);
+      color: #fffaf2;
+      border-radius: 24px;
+      padding: 52px 34px;
+      text-align: center;
+      box-shadow: 0 20px 44px rgba(35, 24, 18, 0.18);
+      border: 1px solid rgba(214, 167, 108, 0.35);
+      margin-bottom: 26px;
+    }
+    .kicker {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #f6dcb8;
+      background: rgba(255,255,255,0.1);
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    .hero h1 { font-size: clamp(30px, 5vw, 48px); line-height: 1.12; margin-bottom: 12px; }
+    .hero p { max-width: 690px; margin: 0 auto; color: #ece0d2; font-size: 16px; }
+
+    .portal-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+      margin-bottom: 26px;
+    }
+    .portal-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 30px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 22px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .portal-card:hover { transform: translateY(-4px); box-shadow: 0 18px 38px rgba(35, 24, 18, 0.14); }
+    .portal-card.it111 { border-top: 6px solid var(--brown); }
+    .portal-card.it112 { border-top: 6px solid var(--blue); }
+    .pill {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 5px 11px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+    }
+    .it111 .pill { background: #f5e6d6; color: var(--brown); }
+    .it112 .pill { background: #e3f2fd; color: var(--blue-dark); }
+    .portal-card h2 { font-size: 28px; margin-bottom: 8px; }
+    .portal-card p { color: var(--muted); font-size: 15px; }
+    .cta-btn {
+      width: 100%;
+      border: 0;
+      border-radius: 13px;
+      padding: 15px 22px;
+      color: #fff;
+      font: inherit;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+    .cta-btn:hover { filter: brightness(1.06); transform: translateY(-1px); }
+    .it111 .cta-btn { background: linear-gradient(135deg, #986b45, #5d3419); }
+    .it112 .cta-btn { background: linear-gradient(135deg, #1976d2, #0d47a1); }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 26px 28px;
+      box-shadow: var(--shadow);
+      margin-bottom: 22px;
+    }
+    .panel h2 {
+      font-size: 22px;
+      color: var(--brown);
+      border-bottom: 2px solid var(--line);
+      padding-bottom: 8px;
+      margin-bottom: 16px;
+    }
+    .members-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+    .member-mini {
+      border: 1px solid var(--line);
+      background: #fbf6ef;
+      border-radius: 16px;
+      padding: 16px;
+      text-align: center;
+      cursor: pointer;
+      transition: 0.18s ease;
+    }
+    .member-mini:hover { border-color: var(--blue); transform: translateY(-2px); background: #f2f8ff; }
+    .member-mini img {
+      width: 68px; height: 68px; border-radius: 50%; object-fit: cover;
+      border: 3px solid var(--blue); margin-bottom: 10px; background: #e3f2fd;
+    }
+    .member-mini strong { display: block; font-size: 14.5px; color: var(--ink); }
+    .member-mini span { display: block; font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+    .profiles-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+    .profile-tile {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-left: 6px solid var(--blue);
+      border-radius: 18px;
+      padding: 22px;
+      display: flex;
+      gap: 18px;
+      align-items: center;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      text-align: left;
+      transition: 0.2s ease;
+    }
+    .profile-tile:hover { transform: translateY(-3px); box-shadow: 0 16px 34px rgba(13, 71, 161, 0.14); }
+    .profile-tile img {
+      width: 82px; height: 82px; border-radius: 50%; object-fit: cover;
+      border: 3px solid var(--blue); flex-shrink: 0; background: #e3f2fd;
+    }
+    .profile-tile h3 { font-size: 19px; color: var(--blue-dark); margin-bottom: 3px; }
+    .profile-tile .sub { font-size: 12.5px; color: var(--muted); font-weight: 700; margin-bottom: 6px; }
+    .profile-tile p { font-size: 13.8px; color: var(--ink); }
+
+    .profile-banner {
+      background: linear-gradient(135deg, #0d47a1, #1976d2);
+      color: #fff;
+      border-radius: 22px;
+      padding: 32px;
+      display: flex;
+      gap: 24px;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow);
+    }
+    .profile-banner img {
+      width: 118px; height: 118px; border-radius: 50%; object-fit: cover;
+      border: 4px solid rgba(255,255,255,0.85); background: #e3f2fd;
+    }
+    .code-wrap { position: relative; }
+    pre {
+      background: #10243a;
+      color: #e3f2fd;
+      padding: 20px;
+      border-radius: 14px;
+      overflow-x: auto;
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 13px;
+      line-height: 1.55;
+      border: 1px solid #2b4c70;
+    }
+    .copy-btn {
+      position: absolute; top: 10px; right: 10px; border: 0;
+      background: rgba(255,255,255,0.16); color: #fff;
+      font-weight: 700; font-size: 12px; padding: 6px 12px;
+      border-radius: 8px; cursor: pointer;
+    }
+    .copy-btn:hover { background: rgba(255,255,255,0.28); }
+    .output-box { text-align: center; }
+    .output-box img {
+      max-width: 100%; max-height: 520px; border-radius: 14px;
+      border: 3px solid var(--line); box-shadow: 0 8px 22px rgba(0,0,0,0.12);
+    }
+
+    .it111-hero {
+      background: linear-gradient(135deg, #3e2418, #70452b, #986b45);
+      color: #fff3e2;
+      border-radius: 22px;
+      padding: 44px 28px;
+      text-align: center;
+      border-bottom: 5px solid var(--gold);
+      margin-bottom: 22px;
+      box-shadow: var(--shadow);
+    }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .mini-card {
+      background: #fff8ed; border: 1px solid var(--line);
+      border-top: 4px solid #986b45; border-radius: 14px; padding: 18px;
+    }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; margin: 10px 0 18px; }
+    table { width: 100%; border-collapse: collapse; background: #fffdf9; min-width: 520px; }
+    th, td { padding: 11px 14px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; font-size: 14px; }
+    thead th { background: var(--brown); color: #fff8ed; }
+    tbody th { background: #f4e7d8; color: var(--brown); width: 28%; }
+    .info { background: #f7ead8; border-left: 5px solid #a66a37; padding: 14px 18px; border-radius: 10px; margin-top: 14px; }
+    .is-hidden { display: none; }
+
+    label { display: block; margin: 10px 0 4px; font-weight: 700; font-size: 13.5px; color: #56331f; }
+    input, select, textarea {
+      width: 100%; padding: 10px 12px; border: 1px solid #cdb393; border-radius: 9px;
+      background: #fffdf9; font: inherit; font-size: 14px;
+    }
+    textarea { min-height: 96px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+    .btn-primary {
+      border: 0; border-radius: 10px; padding: 11px 18px; color: #fff; font-weight: 700; cursor: pointer;
+      background: linear-gradient(135deg, #986b45, #633719);
+    }
+    .btn-secondary {
+      border: 0; border-radius: 10px; padding: 11px 18px; color: #4d2e1a; font-weight: 700; cursor: pointer;
+      background: #ead7bf;
+    }
+    .toolbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
+    footer { background: #23140d; color: #ebd8c0; text-align: center; padding: 20px; font-size: 13.5px; }
+
+    @media (max-width: 900px) {
+      .members-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3 { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 740px) {
+      .portal-grid, .profiles-grid, .grid-2 { grid-template-columns: 1fr; }
+      .profile-tile { flex-direction: column; text-align: center; }
+    }
+  </style>
 </head>
 <body>
-    <h1>WELCOME BSIT</h1>
-    <h2>IT112!</h2>
+  <nav class="topbar" aria-label="Main navigation">
+    <button class="brand" onclick="showView('home')">
+      <span class="brand-dot"></span>
+      BSIT-1A GROUP 10
+    </button>
+    <div class="nav-group">
+      <button class="nav-btn active" data-view="home" onclick="showView('home')">Home</button>
+      <button class="nav-btn" data-view="it111" onclick="showView('it111')">IT111 Webpage</button>
+      <button class="nav-btn" data-view="it112" onclick="showView('it112')">IT112 Profiles (4)</button>
+    </div>
+  </nav>
+
+  <main class="shell">
+    <section id="view-home" class="view active">
+      <div class="hero">
+        <div class="kicker">USTP Oroquieta Campus &bull; BSIT-1A Group 10</div>
+        <h1>IT111 &amp; IT112 Course Portal</h1>
+        <p>Click <strong>IT111</strong> to open the Scholarship for All webpage, or click <strong>IT112</strong> to browse the four student profiles and inspect their individual C programming works.</p>
+      </div>
+
+      <div class="portal-grid">
+        <article class="portal-card it111">
+          <div>
+            <span class="pill">Group Webpage &bull; Module 8</span>
+            <h2>IT111</h2>
+            <p>Scholarship for All aligned with UN SDG 10 (Target 10.2), including eligibility pathways, Worksheets 1–7, a local pre-screening form, and official references.</p>
+          </div>
+          <button class="cta-btn" onclick="showView('it111')">Proceed to IT111 Webpage &rarr;</button>
+        </article>
+
+        <article class="portal-card it112">
+          <div>
+            <span class="pill">4 Profiles &bull; Computer Programming 1</span>
+            <h2>IT112</h2>
+            <p>View all 4 BSIT-1A member profiles and click any profile to open their assigned situation problem, C source code, and execution output.</p>
+          </div>
+          <button class="cta-btn" onclick="showView('it112')">Proceed to IT112 Profiles &rarr;</button>
+        </article>
+      </div>
+
+      <div class="panel">
+        <h2>Group 10 Profiles </h2>
+        <div class="members-grid" id="homeMembers"></div>
+      </div>
+    </section>
+
+    <section id="view-it112" class="view">
+      <div class="toolbar">
+        <div>
+          <h1 style="font-size:30px;color:var(--blue-dark);">IT112 Member Profiles</h1>
+          <p style="color:var(--muted);">Select any of the 4 profiles below to view their individual C work.</p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn-secondary" onclick="showView('home')">&larr; Home</button>
+          <button class="btn-primary" onclick="showView('it111')">Open IT111</button>
+        </div>
+      </div>
+      <div class="profiles-grid" id="it112ProfilesGrid"></div>
+    </section>
+
+    <section id="view-profile" class="view">
+      <div class="toolbar">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn-secondary" onclick="showView('it112')">&larr; All 4 Profiles</button>
+          <button class="btn-secondary" onclick="showView('home')">Home</button>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;" id="profileSwitchers"></div>
+      </div>
+      <div id="profileDetailContainer"></div>
+    </section>
+
+    <section id="view-it111" class="view">
+      <div class="toolbar">
+        <button class="btn-secondary" onclick="showView('home')">&larr; Back to Home</button>
+        <button class="btn-primary" onclick="showView('it112')">View IT112 Profiles &rarr;</button>
+      </div>
+
+      <header class="it111-hero">
+        <div class="kicker">IT111 &bull; Module 8 &bull; SDG 10 (Target 10.2)</div>
+        <h1 style="font-size:clamp(28px,5vw,44px);margin-bottom:8px;">SCHOLARSHIP FOR ALL</h1>
+        <p style="font-size:16px;color:#ffe8c8;font-weight:700;margin-bottom:10px;">Empowering social and economic inclusion through equal education access.</p>
+        <p style="max-width:740px;margin:0 auto;color:#f5e4d0;">Aligned with UN SDG 10.2, this resource guides Filipino learners through verified tuition subsidies, merit grants, and STEM scholarship pathways.</p>
+      </header>
+
+      <div class="panel">
+        <h2>About the Program</h2>
+        <p style="margin-bottom:12px;"><strong>Scholarship for All</strong> supports <strong>SDG 10, Target 10.2</strong>: empowering and promoting the social, economic, and political inclusion of all by 2030.</p>
+        <ul style="padding-left:20px;color:var(--muted);">
+          <li>Lower out-of-pocket costs for tuition, allowances, and learning materials.</li>
+          <li>Connect low-income, first-generation, Indigenous, and PWD learners to verified grants.</li>
+          <li>Help students complete higher education and enter decent work.</li>
+        </ul>
+        <div class="info"><strong>SDG 10.2 Alignment:</strong> Clear eligibility steps and checklists help reduce barriers for underserved students.</div>
+      </div>
+
+      <div class="panel">
+        <h2>Official Scholarship Pathways Referenced</h2>
+        <div class="grid-3">
+          <div class="mini-card">
+            <h3 style="color:var(--brown);margin-bottom:6px;">CHED-UniFAST TES (RA 10931)</h3>
+            <p style="font-size:14px;color:var(--muted);">Need-based tertiary subsidy supporting eligible Filipino undergraduates, with priority for low-income/Listahanan/4Ps households, IPs, and PWDs.</p>
+          </div>
+          <div class="mini-card">
+            <h3 style="color:var(--brown);margin-bottom:6px;">CHED Merit Scholarship (CMSP)</h3>
+            <p style="font-size:14px;color:var(--muted);">Merit-based grant for incoming freshmen meeting GWA and income criteria per CHED guidelines.</p>
+          </div>
+          <div class="mini-card">
+            <h3 style="color:var(--brown);margin-bottom:6px;">DOST-SEI Undergraduate &amp; JLSS</h3>
+            <p style="font-size:14px;color:var(--muted);">Supports natural-born Filipino students in priority S&amp;T, engineering, or computing tracks.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>Requirements Checklist</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Document</th><th>Purpose</th><th>Where to Obtain</th></tr></thead>
+            <tbody>
+              <tr><th>Application / Screening Form</th><td>Captures applicant identity, course, and readiness</td><td>Official portal or draft form below</td></tr>
+              <tr><th>Grades / COR or Form 138</th><td>Verifies academic standing and enrollment</td><td>School registrar or admissions</td></tr>
+              <tr><th>Proof of Income / Exemption</th><td>Establishes financial need or bracket eligibility</td><td>BIR ITR/Form 2316, LGU, or DSWD</td></tr>
+              <tr><th>Good Moral &amp; Health Records</th><td>Confirms character and fitness to study</td><td>Guidance office / physician</td></tr>
+              <tr><th>Personal Statement / Essay</th><td>Explains goals, need, and commitment</td><td>Written by applicant</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>Module 8 Worksheets (Summary)</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Worksheet</th><th>Key Output</th></tr></thead>
+            <tbody>
+              <tr><th>WS 1 – Problem ID</th><td>SDG 10 Target 10.2; fragmented scholarship info affects low-income, IP, and PWD applicants.</td></tr>
+              <tr><th>WS 2 – Observation vs. Assumption</th><td>Students rely on conflicting posts and need verified regional cutoffs and registrar timelines.</td></tr>
+              <tr><th>WS 3 – Stakeholders</th><td>Primary: students; Secondary: parents/guardians; Others: registrars, counselors, CHED/DOST.</td></tr>
+              <tr><th>WS 4 – Ethics</th><td>Client-side only (no remote DB), accessibility focus, explicit consent, anti-scam disclaimers.</td></tr>
+              <tr><th>WS 5 – Empathy Map</th><td>Anxious about missing requirements; needs plain-language comparisons and official links.</td></tr>
+              <tr><th>WS 6 – Problem Statement</th><td>Underrepresented Filipino applicants face scattered rules that delay retention and mobility.</td></tr>
+              <tr><th>WS 7 – IT Idea Evaluation</th><td>Accessible web guide + local pre-screening draft + print/PDF export.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>Scholarship Pre-Screening Form (Local Draft)</h2>
+        <form id="draftForm">
+          <div class="grid-2">
+            <div><label for="fName">Full Name *</label><input id="fName" required placeholder="Last name, First name M.I." /></div>
+            <div><label for="fEmail">Email Address *</label><input id="fEmail" type="email" required placeholder="name@example.com" /></div>
+            <div><label for="fSchool">School / Institution *</label><input id="fSchool" required placeholder="USTP Oroquieta Campus" /></div>
+            <div>
+              <label for="fCourse">Course / Program *</label>
+              <select id="fCourse" required>
+                <option value="">-- Select --</option>
+                <option>BS Information Technology</option>
+                <option>BS Computer Science</option>
+                <option>BS Education</option>
+                <option>Other</option>
+              </select>
+            </div>
+          </div>
+          <label for="fEssay">Why do you need this scholarship? *</label>
+          <textarea id="fEssay" required placeholder="Summarize your goals and financial need..."></textarea>
+          <div class="actions">
+            <button type="submit" class="btn-primary">Generate Local Draft Summary</button>
+            <button type="button" class="btn-secondary" onclick="window.print()">Print / Save as PDF</button>
+          </div>
+        </form>
+        <div id="draftOutput" class="info is-hidden"></div>
+      </div>
+
+      <div class="panel">
+        <h2>Our Group (BSIT-1A Group 10)</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Name</th><th>Student ID</th><th>Section</th></tr></thead>
+            <tbody>
+              <tr><td>Jed D. Puga</td><td>2026306720</td><td>BSIT-1A</td></tr>
+              <tr><td>Rj I. Salusod</td><td>2026306699</td><td>BSIT-1A</td></tr>
+              <tr><td>Rhea Jev D. Sarmiento</td><td>2026306718</td><td>BSIT-1A</td></tr>
+              <tr><td>RJ P. Uba</td><td>2026306696</td><td>BSIT-1A</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>BSIT-1A Group 10 &bull; IT111 &amp; IT112 Unified Portal &bull; 2026</footer>
+
+  <script>
+    const PROFILES = [
+      {
+        slug: "puga",
+        name: "Jed D. Puga",
+        id: "2026306720",
+        section: "BSIT-1A",
+        course: "Bachelor of Science in Information Technology",
+        avatar: "https://i.postimg.cc/pTFcVTRR/957155271-1157700710437154-3128541158149120997-n.jpg",
+        outputImg: "https://i.postimg.cc/GpS6hVDB/957157643-1568017881803921-3507939098959414776-n.jpg",
+        problemTitle: "Attendance Score Analysis",
+        problem: "A teacher records the attendance scores of 10 students. Create a program that analyzes the scores and counts how many students obtained 90 or above.",
+        summaryNote: "Result: 4 students obtained 90 or above.",
+        accent: "#1565c0",
+        code: `#include <stdio.h>\n\nint main() {\n    int scores[10];\n    int total = 0;\n    int highest, lowest;\n    int count = 0;\n    float average;\n\n    printf("ENTER ATTENDANCE SCORES OF 10 STUDENTS\\n");\n    for (int i = 0; i < 10; i++) {\n        printf("Student %d: ", i + 1);\n        scanf("%d", &scores[i]);\n        total += scores[i];\n        if (i == 0) { highest = lowest = scores[i]; }\n        else { if (scores[i] > highest) highest = scores[i]; if (scores[i] < lowest) lowest = scores[i]; }\n        if (scores[i] >= 90) count++;\n    }\n    average = total / 10.0;\n    printf("\\nTotal: %d\\nAverage: %.2f\\nHighest: %d\\nLowest: %d\\nCount >= 90: %d\\n", total, average, highest, lowest, count);\n    return 0;\n}`
+      },
+      {
+        slug: "salusod",
+        name: "Rj I. Salusod",
+        id: "2026306699",
+        section: "BSIT-1A",
+        course: "IT 112 – Computer Programming 1",
+        avatar: "https://i.postimg.cc/fyvNDQ2N/52df86e1-a52c-4e67-b62a-ccd0de847bda.jpg",
+        outputImg: "https://i.postimg.cc/W1k5kwVS/957595779-1714467060297824-4955434419727698104-n.png",
+        problemTitle: "10-Day Store Sales Analysis",
+        problem: "A store records its daily sales for 10 days. Create a program that analyzes the sales and counts how many days had sales of ₱5,000 or above.",
+        summaryNote: "Screenshot of the actual program execution.",
+        accent: "#1f5fbf",
+        code: `#include <stdio.h>\n\nint main() {\n    float sales[10], total = 0, target = 5000;\n    int count = 0;\n    for (int i = 0; i < 10; i++) {\n        printf("Day %d: P", i + 1);\n        scanf("%f", &sales[i]);\n        total += sales[i];\n        if (sales[i] >= target) count++;\n    }\n    printf("Total: P%.2f | Average: P%.2f | Days >= 5000: %d\\n", total, total / 10.0, count);\n    return 0;\n}`
+      },
+      {
+        slug: "sarmiento",
+        name: "Rhea Jev D. Sarmiento",
+        id: "2026306718",
+        section: "BSIT-1A",
+        course: "IT 112 – Computer Programming 1",
+        avatar: "https://i.postimg.cc/441yXDhW/699479869-950256454307001-7175683144088109082-n.jpg",
+        outputImg: "https://i.postimg.cc/bY6PCptt/957153572-1725131885885875-6340001318457130563-n.png",
+        problemTitle: "Examination Score Analysis",
+        problem: "A teacher records the examination scores of 10 students. Create a program that analyzes the scores and counts how many students obtained a score of 75 or above.",
+        summaryNote: "Screenshot of the actual program execution.",
+        accent: "#5d4037",
+        code: `#include <stdio.h>\n\nint main() {\n    float scores[10], total = 0, target = 75;\n    int count = 0;\n    for (int i = 0; i < 10; i++) {\n        printf("Student %d: ", i + 1);\n        scanf("%f", &scores[i]);\n        total += scores[i];\n        if (scores[i] >= target) count++;\n    }\n    printf("Total: %.2f | Average: %.2f | Students >= 75: %d\\n", total, total / 10.0, count);\n    return 0;\n}`
+      },
+      {
+        slug: "uba",
+        name: "RJ P. Uba",
+        id: "2026306696",
+        section: "BSIT-1A",
+        course: "IT 112 – Computer Programming 1",
+        avatar: "https://i.postimg.cc/SKD4BhPX/958206255-1790355925359458-1508376531229406240-n.jpg",
+        outputImg: "https://i.postimg.cc/c48SrQMp/958084656-2189191281675368-2616364951813775577-n.png",
+        problemTitle: "Employee Performance Rating Analysis",
+        problem: "A company records the performance ratings of 10 employees. Create a program that analyzes the ratings and counts how many employees obtained a rating of 80 or above.",
+        summaryNote: "Figure 1. Actual Program Output",
+        accent: "#6d1f32",
+        code: `#include <stdio.h>\n\nint main() {\n    int ratings[10], total = 0, count = 0;\n    for (int i = 0; i < 10; i++) {\n        printf("Enter rating of employee %d: ", i + 1);\n        scanf("%d", &ratings[i]);\n        total += ratings[i];\n        if (ratings[i] >= 80) count++;\n    }\n    printf("Total: %d | Average: %.2f | Ratings >= 80: %d\\n", total, total / 10.0, count);\n    return 0;\n}`
+      }
+    ];
+
+    function renderHomeMembers() {
+      const el = document.getElementById("homeMembers");
+      el.innerHTML = PROFILES.map(p => `
+        <div class="member-mini" onclick="openProfile('${p.slug}')">
+          <img src="${p.avatar}" alt="${p.name}" onerror="this.style.display='none'" />
+          <strong>${p.name}</strong>
+          <span>${p.id}</span>
+        </div>
+      `).join("");
+    }
+
+    function renderIT112Grid() {
+      const el = document.getElementById("it112ProfilesGrid");
+      el.innerHTML = PROFILES.map(p => `
+        <button class="profile-tile" style="border-left-color:${p.accent}" onclick="openProfile('${p.slug}')">
+          <img src="${p.avatar}" alt="${p.name}" style="border-color:${p.accent}" onerror="this.style.display='none'" />
+          <div>
+            <h3 style="color:${p.accent}">${p.name}</h3>
+            <div class="sub">ID: ${p.id} &bull; ${p.section}</div>
+            <p>${p.problemTitle}</p>
+          </div>
+        </button>
+      `).join("");
+    }
+
+    function openProfile(slug) {
+      const p = PROFILES.find(x => x.slug === slug) || PROFILES[0];
+      document.getElementById("profileSwitchers").innerHTML = PROFILES.map(item => `
+        <button class="nav-btn ${item.slug === p.slug ? 'active' : ''}" style="color:#231812;border-color:#cdb393;background:${item.slug === p.slug ? '#d6a76c' : '#fff'}" onclick="openProfile('${item.slug}')">${item.name.split(' ')[0]}</button>
+      `).join("");
+
+      document.getElementById("profileDetailContainer").innerHTML = `
+        <div class="profile-banner" style="background:linear-gradient(135deg, ${p.accent}, #231812)">
+          <img src="${p.avatar}" alt="${p.name}" onerror="this.style.display='none'" />
+          <div>
+            <div class="kicker" style="margin-bottom:6px;">IT112 Individual Profile</div>
+            <h1 style="font-size:32px;line-height:1.15;">${p.name}</h1>
+            <p style="opacity:0.92;margin-top:4px;">Student ID: <strong>${p.id}</strong> &bull; ${p.section} &bull; ${p.course}</p>
+          </div>
+        </div>
+        <div class="panel">
+          <h2>Assigned Situation Problem</h2>
+          <p style="font-size:15.5px;">${p.problem}</p>
+        </div>
+        <div class="panel">
+          <h2>C Source Code</h2>
+          <div class="code-wrap">
+            <button class="copy-btn" onclick="copyCode(this)">Copy Code</button>
+            <pre><code>${escapeHtml(p.code)}</code></pre>
+          </div>
+        </div>
+        <div class="panel output-box">
+          <h2>Program Output</h2>
+          <img src="${p.outputImg}" alt="Output screenshot for ${p.name}" />
+          <p style="color:var(--muted);margin-top:10px;font-size:14px;">${p.summaryNote}</p>
+        </div>
+      `;
+      showView("profile", false);
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    }
+
+    function copyCode(btn) {
+      const code = btn.nextElementSibling.innerText;
+      navigator.clipboard?.writeText(code);
+      const old = btn.textContent;
+      btn.textContent = "Copied!";
+      setTimeout(() => btn.textContent = old, 1400);
+    }
+
+    function showView(name, updateNav = true) {
+      document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+      const target = document.getElementById("view-" + name);
+      if (target) target.classList.add("active");
+      if (updateNav) {
+        document.querySelectorAll(".topbar .nav-btn").forEach(b => {
+          b.classList.toggle("active", b.dataset.view === name);
+        });
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    document.getElementById("draftForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("fName").value.trim();
+      const course = document.getElementById("fCourse").value;
+      const out = document.getElementById("draftOutput");
+      out.innerHTML = `<strong>Local draft ready for ${escapeHtml(name)}</strong> (${escapeHtml(course)}). No data is sent to any server.`;
+      out.classList.remove("is-hidden");
+    });
+
+    renderHomeMembers();
+    renderIT112Grid();
+  </script>
 </body>
 </html>
+
