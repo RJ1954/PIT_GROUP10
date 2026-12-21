@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Scholarship for All | IT111 &bull; BSIT-1A Group 10</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --dark: #2e1b13;
+      --brown: #70452b;
+      --mid: #986b45;
+      --gold: #d6a76c;
+      --cream: #fffaf3;
+      --warm: #fff8ed;
+      --sand: #ead8c3;
+      --line: #dec5a6;
+      --text: #493323;
+      --muted: #6e5542;
+      --font: "Atkinson Hyperlegible", Arial, Helvetica, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+
+    body {
+      font-family: var(--font);
+      line-height: 1.7;
+      color: var(--text);
+      background: linear-gradient(135deg, #ead8c3, #c9a783);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    a { color: #8c4d24; font-weight: 700; }
+    a:hover { color: var(--dark); }
+    a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+      outline: 3px solid var(--mid);
+      outline-offset: 2px;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--dark);
+      padding: 12px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 4px 12px rgba(46, 27, 19, 0.25);
+    }
+    .topbar .brand {
+      color: var(--gold);
+      font-weight: 700;
+      letter-spacing: 1px;
+      margin-right: 10px;
+      font-size: 14px;
+    }
+    .topbar a {
+      color: #f5e4d0;
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 7px 13px;
+      border-radius: 8px;
+      transition: 0.2s;
+    }
+    .topbar a:hover, .topbar a:focus {
+      background: #eac69b;
+      color: var(--dark);
+    }
+
+    main {
+      flex: 1;
+      width: min(1040px, calc(100% - 36px));
+      margin: 28px auto;
+    }
+
+    header.masthead {
+      text-align: center;
+      color: #fff1dc;
+      padding: 58px 24px 48px;
+      border-radius: 18px;
+      margin-bottom: 26px;
+      background: linear-gradient(135deg, #3e2418, #70452b, #986b45);
+      border-bottom: 5px solid var(--gold);
+      box-shadow: 0 8px 22px rgba(46, 27, 19, 0.22);
+    }
+    .kicker {
+      color: #f0d3ae;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    header.masthead h1 {
+      font-size: clamp(30px, 5.5vw, 48px);
+      line-height: 1.15;
+      letter-spacing: 1.5px;
+      margin: 8px 0;
+    }
+    header.masthead .tagline {
+      display: inline-block;
+      margin: 12px auto;
+      padding: 6px 16px;
+      background: rgba(255, 248, 237, 0.14);
+      border-left: 4px solid var(--gold);
+      border-radius: 6px;
+      color: #ffe7c4;
+      font-size: 17px;
+      font-weight: 700;
+    }
+    header.masthead p {
+      max-width: 760px;
+      margin: 10px auto 0;
+      color: #f5e4d0;
+    }
+    .pills { margin-top: 16px; }
+    .pill {
+      display: inline-block;
+      margin: 6px 4px 0;
+      padding: 6px 14px;
+      border: 1px solid rgba(255, 232, 202, 0.45);
+      border-radius: 999px;
+      background: rgba(46, 27, 19, 0.32);
+      color: #fff1dc;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+
+    section {
+      background: var(--cream);
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      padding: 28px;
+      margin-bottom: 24px;
+      box-shadow: 0 5px 15px rgba(65, 39, 22, 0.12);
+    }
+    section h2 {
+      color: #754628;
+      border-bottom: 3px solid #c28b53;
+      padding-bottom: 8px;
+      margin-bottom: 14px;
+      font-size: 25px;
+    }
+    section h3 {
+      color: var(--brown);
+      font-size: 18px;
+      margin: 22px 0 8px;
+    }
+    .lead {
+      color: var(--muted);
+      font-size: 16px;
+      margin-bottom: 14px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      margin: 12px 0;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin: 12px 0;
+    }
+    .card {
+      background: var(--warm);
+      border: 1px solid var(--line);
+      border-top: 4px solid var(--mid);
+      border-radius: 12px;
+      padding: 20px;
+    }
+    .card h3 { margin-top: 0; }
+
+    ul { padding-left: 20px; }
+    li { margin: 7px 0; color: #5b422f; }
+    li::marker { color: #a66a37; font-weight: 700; }
+
+    .info, .note, .ref-item {
+      margin: 16px 0;
+      padding: 15px 18px;
+      border-radius: 10px;
+    }
+    .info { background: #f7ead8; border-left: 6px solid #a66a37; }
+    .note { background: #fff2df; border-left: 6px solid #b7834d; }
+    .ref-item { background: var(--warm); border: 1px solid var(--line); }
+    .is-hidden { display: none; }
+
+    .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; margin: 12px 0 18px; }
+    table { width: 100%; border-collapse: collapse; background: #fffdf9; min-width: 560px; }
+    th, td { padding: 12px 14px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+    thead th { background: var(--brown); color: #fff8ed; }
+    tbody th { background: #f3e6d6; color: var(--brown); width: 28%; }
+    tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
+
+    .ws-meta {
+      background: var(--warm);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 14px 18px;
+      margin: 10px 0 14px;
+    }
+    .ws-meta p { margin: 5px 0; }
+
+    label {
+      display: block;
+      margin: 12px 0 5px;
+      color: #56331f;
+      font-size: 14px;
+      font-weight: 700;
+    }
+    input[type="text"], input[type="email"], input[type="date"], input[type="tel"], select, textarea {
+      width: 100%;
+      min-height: 43px;
+      padding: 10px 12px;
+      border: 1px solid #cdb393;
+      border-radius: 8px;
+      background: #fffdf9;
+      color: var(--text);
+      font: inherit;
+      font-size: 14px;
+    }
+    textarea { min-height: 110px; resize: vertical; }
+    input[readonly] { background: #f2e7d9; color: #6d5540; }
+    .checkline { display: flex; align-items: center; gap: 10px; margin: 8px 0; }
+    .checkline--agree { margin-top: 16px; }
+    .checkline input[type="checkbox"] { width: 17px; height: 17px; accent-color: var(--brown); flex: 0 0 auto; }
+    .checkline label { margin: 0; font-weight: 400; }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 22px;
+    }
+    button {
+      border: 0;
+      padding: 12px 22px;
+      border-radius: 9px;
+      color: #fff;
+      font-family: var(--font);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      background: linear-gradient(135deg, #986b45, #633719);
+      transition: 0.2s;
+    }
+    button:hover { background: var(--dark); transform: translateY(-2px); }
+    button.secondary { background: #e8d3b9; color: #56331f; }
+    button.secondary:hover { background: var(--brown); color: #fff; }
+
+    .small { font-size: 13px; color: #5b422f; text-align: center; margin-top: 12px; }
+
+    footer {
+      background: var(--dark);
+      color: #f3dfc5;
+      text-align: center;
+      padding: 22px;
+      font-size: 14px;
+      border-top: 4px solid #bd8955;
+    }
+
+    @media (max-width: 820px) {
+      .grid, .grid-3 { grid-template-columns: 1fr; }
+      section { padding: 20px; }
+    }
+    @media print {
+      .topbar, footer, .no-print, .actions { display: none !important; }
+      body { background: #fff; }
+      section { box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="topbar" aria-label="Page sections">
+    <span class="brand">BSIT-1A | GROUP 10 &bull; IT111</span>
+    <a href="#about">About</a>
+    <a href="#programs">Official Tracks</a>
+    <a href="#eligibility">Eligibility</a>
+    <a href="#requirements">Requirements</a>
+    <a href="#worksheets">Worksheets</a>
+    <a href="#apply">Apply</a>
+    <a href="#team">Our Group</a>
+    <a href="#references">References</a>
+  </nav>
+
+  <main id="top">
+    <header class="masthead">
+      <p class="kicker">IT111 &bull; Module 8 &bull; SDG 10 (Target 10.2)</p>
+      <h1>SCHOLARSHIP FOR ALL</h1>
+      <p class="tagline">Empowering social and economic inclusion through equal education access.</p>
+      <p>Aligned with UN SDG 10.2, this resource guides Filipino learners—irrespective of age, sex, disability, origin, or economic status—through verified tuition subsidies, merit grants, and STEM scholarship pathways.</p>
+      <div class="pills">
+        <span class="pill">BSIT-1A</span>
+        <span class="pill">SDG 10.2 Inclusion</span>
+        <span class="pill">Equal Opportunity</span>
+        <span class="pill">Worksheets 1–7</span>
+      </div>
+    </header>
+
+    <section id="about">
+      <h2>About the Program</h2>
+      <p class="lead"><strong>Scholarship for All</strong> supports <strong>SDG 10, Target 10.2</strong>: empowering and promoting the social, economic, and political inclusion of all by 2030, irrespective of age, sex, disability, race, ethnicity, origin, religion, or economic or other status.</p>
+      <h3>What It Aims to Do</h3>
+      <ul>
+        <li>Lower out-of-pocket costs for tuition, allowances, and learning materials for underserved students.</li>
+        <li>Connect low-income, first-generation, Indigenous, and PWD learners to verified public and STEM grants.</li>
+        <li>Reduce socioeconomic inequality by helping students complete higher education and enter decent work.</li>
+      </ul>
+      <div class="info">
+        <p><strong>SDG 10.2 Alignment:</strong> By expanding access to financial aid and clear application steps, this guide helps remove barriers that exclude marginalized students from higher education.</p>
+      </div>
+    </section>
+
+    <section id="programs">
+      <h2>Official Scholarship Pathways Referenced</h2>
+      <p class="lead">Applicants should match their situation to established, inclusive Philippine scholarship programs:</p>
+      <div class="grid-3">
+        <article class="card">
+          <h3>CHED-UniFAST TES (RA 10931)</h3>
+          <p>Need-based tertiary subsidy supporting eligible Filipino undergraduates (with priority for low-income/Listahanan/4Ps households, solo-parent dependents, IPs, and PWDs), subject to school retention rules.</p>
+        </article>
+        <article class="card">
+          <h3>CHED Merit Scholarship (CMSP)</h3>
+          <p>Merit-based grant for incoming freshmen meeting GWA and income criteria, covering tuition/fees and stipends or book/connectivity allowances per CHED guidelines.</p>
+        </article>
+        <article class="card">
+          <h3>DOST-SEI Undergraduate &amp; JLSS</h3>
+          <p>Supports natural-born Filipino students pursuing priority S&amp;T, engineering, or computing tracks via qualifying exams (incoming freshmen) or JLSS pathways.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="eligibility">
+      <h2>Who Can Apply?</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Common Baseline Qualifications</h3>
+          <ul>
+            <li>Filipino citizenship (natural-born for DOST-SEI programs).</li>
+            <li>Admission or active enrollment in an eligible college, university, or TVET institution.</li>
+            <li>Good moral character and compliance with program retention/residency rules.</li>
+            <li>No prior undergraduate degree (for UAQTEA/TES coverage).</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Inclusive &amp; Priority Considerations</h3>
+          <ul>
+            <li><strong>Need-based tracks:</strong> income documentation, Listahanan/4Ps status, or social case reports.</li>
+            <li><strong>Merit/S&amp;T tracks:</strong> GWA thresholds (e.g., CMSP benchmarks) or qualifying exam results.</li>
+            <li><strong>Priority/special groups:</strong> solo-parent dependents, Indigenous Peoples, and persons with disabilities (PWDs) where applicable.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="note">
+        <p><strong>Important:</strong> Exact cutoffs, quotas, and deadlines change by academic year—always verify with CHED-UniFAST, DOST-SEI, or your registrar.</p>
+      </div>
+    </section>
+
+    <section id="requirements">
+      <h2>Requirements Checklist</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Document</th>
+              <th>Purpose</th>
+              <th>Where to Obtain</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th>Application / Screening Form</th>
+              <td>Captures applicant identity, course, and readiness</td>
+              <td>Official portal or the form below</td>
+            </tr>
+            <tr>
+              <th>Grades / COR or Form 138</th>
+              <td>Verifies academic standing and enrollment</td>
+              <td>School registrar or admissions office</td>
+            </tr>
+            <tr>
+              <th>Proof of Income / Exemption</th>
+              <td>Establishes financial need or bracket eligibility</td>
+              <td>BIR ITR/Form 2316, tax exemption, or LGU/DSWD</td>
+            </tr>
+            <tr>
+              <th>Good Moral &amp; Health Records</th>
+              <td>Confirms character and fitness to study</td>
+              <td>Guidance office / licensed physician</td>
+            </tr>
+            <tr>
+              <th>Personal Statement / Essay</th>
+              <td>Explains goals, need, and commitment to finish</td>
+              <td>Written by the applicant</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="worksheets">
+      <h2>Module 8 Student Worksheets (Completed)</h2>
+      <p class="lead">Evidence-based Sense and Empathize outputs for Group 10 (BSIT-1A), aligned with SDG 10 Target 10.2.</p>
+
+      <h3>Worksheet 1: SDG and Sense Problem Identification</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Guide</th><th>Group Response</th></tr>
+          </thead>
+          <tbody>
+            <tr><th>Selected SDG</th><td>SDG 10 – Reduced Inequalities (Target 10.2: social and economic inclusion of all)</td></tr>
+            <tr><th>Setting/Location</th><td>First-year tertiary students and applicants from low-income, rural, and barangay communities</td></tr>
+            <tr><th>Observed Issue</th><td>Fragmented, jargon-heavy scholarship information and unclear document checklists prevent eligible learners from applying on time.</td></tr>
+            <tr><th>Evidence that the issue exists</th><td>Peer inquiries during enrollment periods; students repeatedly asking which grants fit their income bracket, which forms are required, and whether PDFs/portals apply to them.</td></tr>
+            <tr><th>Who appears to be affected?</th><td>Low-income freshmen, working/first-generation students, solo-parent dependents, Indigenous Peoples, and PWDs.</td></tr>
+            <tr><th>Area of computing impact</th><td>People; Society; Organizations</td></tr>
+            <tr><th>Why is the issue worth understanding?</th><td>Financial barriers and confusing requirements cause capable students to drop out or miss public subsidies, widening inequality.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Worksheet 2: Observation vs. Assumption</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>What We Observed / Heard</th><th>What We Think It Might Mean</th><th>What We Still Need to Verify</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Students open multiple social media posts and PDFs asking if TES, CMSP, or DOST-SEI rules still apply.</td>
+              <td>Applicants lack a single, plain-language summary of eligibility and required documents.</td>
+              <td>Current regional CHED/UniFAST and DOST-SEI cycle cutoffs, quotas, and portal deadlines.</td>
+            </tr>
+            <tr>
+              <td>Applicants delay gathering income or exemption papers until the final week of registration.</td>
+              <td>They may not know which office issues BIR exemptions, LGU/DSWD certifications, or CORs.</td>
+              <td>Processing turnaround times at local registrars, barangay halls, and guidance offices.</td>
+            </tr>
+            <tr>
+              <td>Students on mobile data abandon long, unformatted application guides.</td>
+              <td>Heavy pages and unclear layouts create friction for low-bandwidth users.</td>
+              <td>Whether screen-reader labels and printable/offline checklists reduce missed requirements.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Worksheet 3: User and Stakeholder Identification</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Group</th><th>Who Are They?</th><th>How Are They Affected?</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th>Primary User(s)</th>
+              <td>Incoming freshmen and current undergraduate students (including low-income, IP, and PWD applicants)</td>
+              <td>Directly use checklists, eligibility guides, and pre-screening notes to prepare applications without missing deadlines.</td>
+            </tr>
+            <tr>
+              <th>Secondary User(s)</th>
+              <td>Parents, guardians, and older siblings assisting with forms</td>
+              <td>Help gather household income proofs, consent items, and transport/printing logistics.</td>
+            </tr>
+            <tr>
+              <th>Other Stakeholder(s)</th>
+              <td>School registrars, guidance counselors, scholarship coordinators, CHED-UniFAST/DOST-SEI offices</td>
+              <td>Receive fewer incomplete inquiries and clearer pre-verified student submissions.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Worksheet 4: Ethical Issue Analysis</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Consideration</th><th>Is This Relevant? How?</th></tr>
+          </thead>
+          <tbody>
+            <tr><th>Privacy</th><td>Relevant. Applicant names, emails, birthdates, and income status are sensitive; this prototype stays client-side and does not upload or store records on a remote server.</td></tr>
+            <tr><th>Security</th><td>Relevant. Avoiding backend databases prevents data leaks; users are advised to print/save drafts locally rather than sharing unencrypted files.</td></tr>
+            <tr><th>Fairness</th><td>Relevant. Content highlights both need-based and merit/STEM tracks so applicants are not steered away from grants they qualify for.</td></tr>
+            <tr><th>Accessibility</th><td>Relevant. Uses high-contrast warm colors, Atkinson Hyperlegible typography, keyboard focus rings, responsive tables, and print-to-PDF support.</td></tr>
+            <tr><th>Inclusion</th><td>Relevant. Explicitly notes priority considerations for low-income households, solo-parent dependents, IPs, and PWDs under SDG 10.2.</td></tr>
+            <tr><th>Consent</th><td>Relevant. Includes an explicit confirmation checkbox before generating a local draft summary; no third-party data sharing occurs.</td></tr>
+            <tr><th>Possible Harm</th><td>Relevant. Misleading fee claims or fake portals could cause financial loss; links point to official/archived CHED, DOST-SEI, and UN pages with a disclaimer.</td></tr>
+            <tr><th>Environmental Responsibility</th><td>Relevant. Digital checklists and selective print/PDF exports reduce unnecessary paper reprints.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Worksheet 5: Empathy Map</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Empathy Area</th><th>Evidence-Based Findings</th></tr>
+          </thead>
+          <tbody>
+            <tr><th>SAYS</th><td>"I don't know which requirements are mandatory before I line up at the registrar." / "Screenshots from old posts keep contradicting each other."</td></tr>
+            <tr><th>THINKS</th><td>"If I miss one certificate, I might lose my slot." / "Maybe scholarships are only for top honor students."</td></tr>
+            <tr><th>DOES</th><td>Bookmarks threads, asks classmates in group chats, and prints draft details to double-check against school notices.</td></tr>
+            <tr><th>FEELS</th><td>Anxious, overwhelmed by paperwork, and cautious about scams or rejection.</td></tr>
+            <tr><th>NEEDS</th><td>Plain-language program comparisons, a clear document checklist, and official verification links.</td></tr>
+            <tr><th>PAINS/DIFFICULTIES</th><td>Conflicting deadlines, unclear income-proof options, and slow/unstructured pages on mobile connections.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Worksheet 6: User-Centered Problem Statement</h3>
+      <div class="ws-meta">
+        <p><strong>Template:</strong> [User/group] experiences [specific difficulty] when [situation/context] because [need or barrier supported by Sense and Empathy]. This affects [important consequence].</p>
+        <p><strong>Our problem statement:</strong> Underrepresented Filipino students and applicants experience confusion and missed scholarship steps when preparing tertiary financial-aid applications because program rules, document checklists, and official verification links are scattered and hard to compare. This affects equitable college retention and delays economic mobility under SDG 10.2.</p>
+      </div>
+
+      <h3>Worksheet 7: Simple IT Idea and User-Centered Evaluation</h3>
+      <div class="ws-meta">
+        <p><strong>Proposed IT idea:</strong> Scholarship for All – Accessible Web Guide &amp; Local Pre-Screening Checklist</p>
+        <p><strong>Short description:</strong> A single-file, mobile-friendly webpage that summarizes CHED-UniFAST TES, CMSP, and DOST-SEI pathways, provides a document checklist, generates a local draft summary (no external submission), and supports Print/Save as PDF.</p>
+        <p><strong>Evidence from Sense/Empathize:</strong> Addresses student confusion over requirements, reduces reliance on outdated social posts via official references, and protects privacy by keeping drafts local.</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Criterion</th><th>Yes / Partly / No</th><th>Evidence / Explanation</th></tr>
+          </thead>
+          <tbody>
+            <tr><th>Relevance</th><td>Yes</td><td>Directly organizes scholarship pathways and pre-application checklists for learners.</td></tr>
+            <tr><th>User Need</th><td>Yes</td><td>Matches documented needs for plain-language criteria, checklist tracking, and official links.</td></tr>
+            <tr><th>Usability</th><td>Yes</td><td>Sticky section navigation, clear tables, instant draft summary, and print support.</td></tr>
+            <tr><th>Accessibility</th><td>Yes</td><td>High-contrast palette, legible font, focus states, and semantic labels.</td></tr>
+            <tr><th>Inclusivity</th><td>Yes</td><td>Explicitly reflects need-based, merit, and priority groups aligned with SDG 10.2.</td></tr>
+            <tr><th>Ethics</th><td>Yes</td><td>No server-side data collection, explicit consent checkbox, and non-official disclaimer.</td></tr>
+            <tr><th>Feasibility</th><td>Partly</td><td>Static HTML/JS works offline/locally, but live deadline/quota syncing requires official APIs or staff updates.</td></tr>
+            <tr><th>SDG Contribution</th><td>Yes</td><td>Supports SDG 10 Target 10.2 by lowering informational barriers to inclusive education.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="apply">
+      <h2>Scholarship Pre-Screening Form</h2>
+      <p class="lead">Use this form to organize your draft details before filing on an official portal. Fields marked * are required.</p>
+
+      <form id="applyForm">
+        <div class="grid">
+          <div>
+            <label for="fullname">Full Name *</label>
+            <input type="text" id="fullname" placeholder="Last name, First name M.I." required>
+          </div>
+          <div>
+            <label for="email">Email Address *</label>
+            <input type="email" id="email" placeholder="name@example.com" required>
+          </div>
+          <div>
+            <label for="birthdate">Date of Birth *</label>
+            <input type="date" id="birthdate" required>
+          </div>
+          <div>
+            <label for="contact">Contact Number</label>
+            <input type="tel" id="contact" placeholder="09XX XXX XXXX">
+          </div>
+          <div>
+            <label for="school">School / Institution *</label>
+            <input type="text" id="school" placeholder="Name of college or university" required>
+          </div>
+          <div>
+            <label for="course">Course / Program *</label>
+            <select id="course" required>
+              <option value="">-- Select --</option>
+              <option>BS Information Technology</option>
+              <option>BS Computer Science</option>
+              <option>BS Education</option>
+              <option>BS Business Administration</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div>
+            <label for="year">Year Level</label>
+            <select id="year">
+              <option>Incoming 1st Year</option>
+              <option>1st Year</option>
+              <option>2nd Year</option>
+              <option>3rd Year</option>
+              <option>4th Year</option>
+            </select>
+          </div>
+          <div>
+            <label for="appdate">Draft Date</label>
+            <input type="text" id="appdate" readonly>
+          </div>
+        </div>
+
+        <label for="essay">Why do you need this scholarship and how will you complete your program? *</label>
+        <textarea id="essay" placeholder="Summarize your academic goals and financial need..." required></textarea>
+
+        <h3>Documents I Will Prepare</h3>
+        <div class="checkline"><input type="checkbox" id="d1"><label for="d1">Report card / Certificate of Registration (COR)</label></div>
+        <div class="checkline"><input type="checkbox" id="d2"><label for="d2">Proof of income / BIR tax exemption / DSWD certification</label></div>
+        <div class="checkline"><input type="checkbox" id="d3"><label for="d3">Certificate of Good Moral Character &amp; Health</label></div>
+
+        <div class="checkline checkline--agree">
+          <input type="checkbox" id="agree" required>
+          <label for="agree">I confirm that the details entered above are accurate to the best of my knowledge. *</label>
+        </div>
+
+        <div class="actions">
+          <button type="submit">Save Draft Summary</button>
+          <button type="reset" class="secondary">Clear Form</button>
+          <button type="button" class="secondary" id="printBtn">Print / Save as PDF</button>
+        </div>
+      </form>
+
+      <div class="info is-hidden" id="result" role="status" aria-live="polite"></div>
+    </section>
+
+    <section id="team">
+      <h2>Our Group</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Name</th><th>Student ID</th><th>Section</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Jed D. Puga</td><td>2026306720</td><td>BSIT-1A</td></tr>
+            <tr><td>Rj I. Salusod</td><td>2026306699</td><td>BSIT-1A</td></tr>
+            <tr><td>Rhea Jev D. Sarmiento</td><td>2026306718</td><td>BSIT-1A</td></tr>
+            <tr><td>RJ P. Uba</td><td>2026306696</td><td>BSIT-1A</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="references">
+      <h2>References</h2>
+      <div class="ref-item">
+        <p><strong>United Nations SDG 10 (Target 10.2 &amp; Indicator 10.2.1):</strong> <a href="https://sdgs.un.org/goals/goal10" target="_blank" rel="noopener noreferrer">Goal 10: Reduce Inequality Within and Among Countries &ndash; UN Department of Economic and Social Affairs</a></p>
+      </div>
+      <div class="ref-item">
+        <p><strong>CHED &ndash; UniFAST (RA 10931 / UAQTEA):</strong> <a href="https://legacy.ched.gov.ph/unifast/" target="_blank" rel="noopener noreferrer">Unified Student Financial Assistance System for Tertiary Education</a></p>
+      </div>
+      <div class="ref-item">
+        <p><strong>CHED Merit Scholarship Program (CMSP):</strong> <a href="https://legacy.ched.gov.ph/merit-scholarship/" target="_blank" rel="noopener noreferrer">Commission on Higher Education Merit Scholarship Program</a></p>
+      </div>
+      <div class="ref-item">
+        <p><strong>CHED Memorandum Order No. 13, s. 2025:</strong> <a href="https://legacy.ched.gov.ph/wp-content/uploads/CMO-No.-13-S.-2025-Revised-CMSP-guidelines.pdf" target="_blank" rel="noopener noreferrer">Revised Policies and Guidelines for the CHED Merit Scholarship Program (CMSP) (PDF)</a></p>
+      </div>
+      <div class="ref-item">
+        <p><strong>DOST-SEI Science Scholarships:</strong> <a href="https://www.science-scholarships.ph/" target="_blank" rel="noopener noreferrer">DOST-SEI Undergraduate Scholarships E-Application Portal</a></p>
+      </div>
+      <p class="small">Prepared by Group 10 (BSIT-1A) for IT111 Module 8. Academic project only; not an official scholarship intake portal.</p>
+    </section>
+
+    <p class="small no-print"><a href="#top">&uarr; Back to top</a></p>
+  </main>
+
+  <footer>
+    <p>BSIT-1A | Group 10 | IT111</p>
+    <p>&copy; 2026 Scholarship for All Project</p>
+  </footer>
+
+  <script>
+    const dateField = document.getElementById("appdate");
+    dateField.value = new Date().toLocaleDateString("en-PH", {
+      year: "numeric", month: "long", day: "numeric"
+    });
+
+    const form = document.getElementById("applyForm");
+    const resultBox = document.getElementById("result");
+    const printBtn = document.getElementById("printBtn");
+
+    printBtn.addEventListener("click", () => window.print());
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const applicantName = document.getElementById("fullname").value.trim();
+      const course = document.getElementById("course").value;
+      const docs = [
+        document.getElementById("d1").checked ? "Grades/COR" : null,
+        document.getElementById("d2").checked ? "Income/Exemption proof" : null,
+        document.getElementById("d3").checked ? "Good Moral & Health" : null
+      ].filter(Boolean);
+
+      resultBox.innerHTML =
+        `<strong>Draft ready for ${applicantName}</strong> (${course || "Course selected"}). ` +
+        `Checklist items marked: ${docs.length ? docs.join(", ") : "none yet"}. ` +
+        `Note: This page does not transmit data to CHED or DOST; use Print / Save as PDF to keep your notes.`;
+      resultBox.classList.remove("is-hidden");
+      resultBox.scrollIntoView({ behavior: "smooth", block: "center" });
+    });
+
+    form.addEventListener("reset", () => {
+      resultBox.classList.add("is-hidden");
+      resultBox.textContent = "";
+      setTimeout(() => {
+        dateField.value = new Date().toLocaleDateString("en-PH", {
+          year: "numeric", month: "long", day: "numeric"
+        });
+      }, 0);
+    });
+  </script>
+</body>
+</html>
