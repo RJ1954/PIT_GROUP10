@@ -214,7 +214,7 @@
 
     <div class="container">
 
-        <!-- STUDENT PROFILE -->
+        
         <section class="section" id="profile">
             <h2>Student Profile</h2>
 
@@ -230,7 +230,7 @@
             </div>
         </section>
 
-        <!-- SITUATION PROBLEM -->
+      
         <section class="section" id="problem">
             <h2>Assigned Situation Problem</h2>
 
@@ -248,7 +248,7 @@
             </div>
         </section>
 
-        <!-- C SOURCE CODE -->
+      
         <section class="section" id="code">
             <h2>C Source Code</h2>
 
@@ -257,63 +257,67 @@
             <div class="code-box">
 <pre><code>#include &lt;stdio.h&gt;
 
+#include <stdio.h>
+
 int main() {
     int ratings[10];
-    int total = 0;
+    int i, total = 0;
     int highest, lowest;
     int count = 0;
     float average;
 
-    printf("EMPLOYEE PERFORMANCE RATING ANALYSIS\n");
+    printf("EMPLOYEE PERFORMANCE RATING\n\n");
 
-    for (int i = 0; i &lt; 10; i++) {
+    
+    for (i = 0; i < 10; i++) {
         printf("Enter rating of employee %d: ", i + 1);
-        scanf("%d", &amp;ratings[i]);
+        scanf("%d", &ratings[i]);
 
-        total += ratings[i];
+        total = total + ratings[i];
 
         if (i == 0) {
             highest = ratings[i];
             lowest = ratings[i];
         } else {
-            if (ratings[i] &gt; highest) {
+            if (ratings[i] > highest) {
                 highest = ratings[i];
             }
 
-            if (ratings[i] &lt; lowest) {
+            if (ratings[i] < lowest) {
                 lowest = ratings[i];
             }
         }
 
-        if (ratings[i] &gt;= 80) {
+       
+        if (ratings[i] >= 80) {
             count++;
         } else {
             count = count;
         }
     }
 
-    average = total / 10.0;
+  
+    average = (float) total / 10;
 
-    printf("\n===== EMPLOYEE RESULTS =====\n");
+   
+    printf("\nEMPLOYEE RATINGS\n");
 
-    printf("Ratings: ");
-
-    for (int i = 0; i &lt; 10; i++) {
-        printf("%d ", ratings[i]);
+    for (i = 0; i < 10; i++) {
+        printf("Employee %d: %d\n", i + 1, ratings[i]);
     }
 
-    printf("\nTotal: %d", total);
-    printf("\nAverage: %.2f", average);
-    printf("\nHighest Rating: %d", highest);
-    printf("\nLowest Rating: %d", lowest);
-    printf("\nEmployees with ratings of 80 or above: %d\n", count);
+    printf("\nTotal Rating: %d\n", total);
+    printf("Average Rating: %.2f\n", average);
+    printf("Highest Rating: %d\n", highest);
+    printf("Lowest Rating: %d\n", lowest);
+    printf("Employees with rating of 80 or above: %d\n", count);
 
     return 0;
+
 }</code></pre>
             </div>
         </section>
 
-        <!-- PROGRAM OUTPUT -->
         <section class="section output" id="output">
             <h2>Program Output</h2>
 
@@ -322,7 +326,7 @@ int main() {
                 C program after successful execution.
             </p>
 
-             <img src="https://scontent.fcgy1-3.fna.fbcdn.net/v/t39.30808-6/964425684_1143209498517416_3608659420516706626_n.jpg?stp=dst-jpg_tt6&cstp=mx562x633&ctp=s562x633&_nc_cat=105&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_eui2=AeGnIK08ukejHSrQtCzJiAKV7nQdD6ey6drudB0Pp7Lp2gp14y8ip_CbzEDvp3umoa2I-glSf5uwcFokCTChAa02&_nc_ohc=ZOJXYRQCKpoQ7kNvwFrvtxW&_nc_oc=AdpdUBEu1_8N_F6tBqNZBXzBhp885Rt-d_Q6fyWSdcK8lqe0yPR3RsBNO5ZdsGQtznk&_nc_zt=23&_nc_ht=scontent.fcgy1-3.fna&_nc_gid=WrqZbzCk8ZYm95GhqIHhTw&_nc_ss=7b3a8&oh=00_AQX1HOef9pqZcHQ86qDZnrg7uCi5V_Q9QJo5v8dVLXAkqA&oe=6B2D04C1"
+             <img src="https://scontent.fceb6-5.fna.fbcdn.net/v/t39.30808-6/938779563_1144275181744181_1153780349649670379_n.jpg?stp=dst-jpg_tt6&cstp=mx583x598&ctp=s583x598&_nc_cat=110&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_eui2=AeGTrCHa8ZrsJeAIwRS_mtmiqMsRshPx61eoyxGyE_HrV3oSwspvOlfU7uZ6MqF5QVTJb4SRjmdgqXJRltKM5POB&_nc_ohc=ssdropAvWKUQ7kNvwG73f8v&_nc_oc=AdqqLM6mQJnptQm1RsEVBR45UuJBUH9nvhI5pL-70Z5r1n_Vt4XcfkX3zfs_o1dzIMY&_nc_zt=23&_nc_ht=scontent.fceb6-5.fna&_nc_gid=SlzlNBc77TAB_Q7AVw6ilg&_nc_ss=7b3a8&oh=00_AQXGkRnq9IYmuzQFn8ANAUKJy6Vf04tv7edPg4e_0wstPA&oe=6B2E80CD"
          alt="Actual Employee Performance Rating Analysis Output">
 
 
@@ -331,7 +335,7 @@ int main() {
 
     </div>
 
-    <!-- FOOTER -->
+   
     <footer>
         <p><strong>INDIVIDUAL PROFILE WEBSITE</strong></p>
         <p>Created by: RJ P. Uba</p>

@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rj I. Salusod | Profile</title>
+    <style>
+        :root {
+            --navy: #0b2545;
+            --royal: #13315c;
+            --blue: #1f5fbf;
+            --sky: #4ea3f5;
+            --ice: #dbeafe;
+            --mist: #eef5ff;
+            --white: #ffffff;
+            --ink: #14213d;
+            --muted: #5b6f8f;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: "Trebuchet MS", "Segoe UI", Tahoma, sans-serif;
+            background: var(--mist);
+            color: var(--ink);
+            line-height: 1.65;
+            display: flex;
+            min-height: 100vh;
+        }
+
+        aside.sidebar {
+            width: 320px;
+            background: linear-gradient(180deg, var(--navy), var(--royal) 70%, var(--blue));
+            color: var(--white);
+            padding: 40px 28px;
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .avatar {
+            position: relative;
+            width: 170px;
+            height: 170px;
+            border-radius: 24px;
+            background: var(--sky);
+            color: var(--navy);
+            font-size: 3.2rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 5px solid var(--ice);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+            overflow: hidden;
+            margin-bottom: 20px;
+        }
+
+        .avatar img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        aside h1 {
+            font-size: 1.5rem;
+            margin-bottom: 4px;
+        }
+
+        aside .role {
+            color: var(--ice);
+            font-size: 0.9rem;
+            margin-bottom: 26px;
+        }
+
+        .facts {
+            width: 100%;
+            text-align: left;
+            margin-bottom: 26px;
+        }
+
+        .fact {
+            background: rgba(255, 255, 255, 0.1);
+            border-left: 4px solid var(--sky);
+            border-radius: 8px;
+            padding: 10px 14px;
+            margin-bottom: 10px;
+        }
+
+        .fact span {
+            display: block;
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--ice);
+        }
+
+        .fact strong {
+            font-size: 1rem;
+        }
+
+        .side-links {
+            list-style: none;
+            width: 100%;
+            margin-top: auto;
+        }
+
+        .side-links a {
+            display: block;
+            color: var(--ice);
+            text-decoration: none;
+            padding: 9px 14px;
+            border-radius: 8px;
+            font-size: 0.92rem;
+            transition: background 0.2s;
+        }
+
+        .side-links a:hover {
+            background: rgba(255, 255, 255, 0.15);
+            color: var(--white);
+        }
+
+        .group-btn {
+            margin-top: 14px;
+            width: 100%;
+            display: block;
+            text-align: center;
+            background: var(--sky);
+            color: var(--navy);
+            font-weight: 700;
+            text-decoration: none;
+            padding: 12px;
+            border-radius: 10px;
+            transition: background 0.2s;
+        }
+
+        .group-btn:hover {
+            background: var(--ice);
+        }
+
+        main {
+            flex: 1;
+            padding: 48px 48px 60px;
+            max-width: 980px;
+        }
+
+        .intro {
+            margin-bottom: 34px;
+        }
+
+        .intro .tag {
+            display: inline-block;
+            background: var(--ice);
+            color: var(--blue);
+            font-weight: 700;
+            font-size: 0.78rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            padding: 5px 14px;
+            border-radius: 20px;
+            margin-bottom: 12px;
+        }
+
+        .intro h2 {
+            font-size: 2rem;
+            color: var(--navy);
+        }
+
+        .intro p {
+            color: var(--muted);
+        }
+
+        section.block {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 28px 30px;
+            margin-bottom: 26px;
+            box-shadow: 0 4px 16px rgba(19, 49, 92, 0.1);
+            position: relative;
+        }
+
+        .block .num {
+            position: absolute;
+            top: -14px;
+            left: 24px;
+            background: var(--blue);
+            color: var(--white);
+            font-weight: 700;
+            font-size: 0.85rem;
+            padding: 4px 14px;
+            border-radius: 20px;
+        }
+
+        .block h3 {
+            color: var(--royal);
+            font-size: 1.25rem;
+            margin: 6px 0 16px;
+        }
+
+        .profile-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+        }
+
+        .profile-grid div {
+            background: var(--mist);
+            border-radius: 12px;
+            padding: 14px 16px;
+            border-bottom: 3px solid var(--sky);
+        }
+
+        .profile-grid small {
+            display: block;
+            color: var(--muted);
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+        }
+
+        .profile-grid b {
+            color: var(--navy);
+        }
+
+        .problem {
+            background: var(--mist);
+            border-radius: 12px;
+            padding: 18px 22px;
+            border-left: 6px solid var(--blue);
+            font-size: 1.05rem;
+        }
+
+        pre {
+            background: var(--navy);
+            color: #d6e6ff;
+            padding: 22px;
+            border-radius: 12px;
+            overflow-x: auto;
+            font-family: Consolas, "Courier New", monospace;
+            font-size: 0.88rem;
+            line-height: 1.5;
+            border-top: 6px solid var(--sky);
+        }
+
+        .output {
+            text-align: center;
+        }
+
+        .output img {
+            max-width: 100%;
+            border-radius: 12px;
+            border: 3px solid var(--sky);
+            box-shadow: 0 6px 18px rgba(19, 49, 92, 0.25);
+        }
+
+        .output p {
+            margin-top: 10px;
+            color: var(--muted);
+            font-size: 0.9rem;
+        }
+
+        footer {
+            text-align: center;
+            color: var(--muted);
+            font-size: 0.88rem;
+            margin-top: 30px;
+        }
+
+        @media (max-width: 860px) {
+            body {
+                flex-direction: column;
+            }
+
+            aside.sidebar {
+                width: 100%;
+                height: auto;
+                position: static;
+            }
+
+            .side-links {
+                margin-top: 0;
+            }
+
+            main {
+                padding: 36px 18px 50px;
+            }
+
+            .profile-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <aside class="sidebar">
+        <div class="avatar">
+            RS
+            <img src="https://scontent.fdvo2-1.fna.fbcdn.net/v/t39.30808-6/471155019_604326475375902_5791847237426148481_n.jpg?stp=dst-jpg_tt6&cstp=mx953x960&ctp=s953x960&_nc_cat=111&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=6ee11a&_nc_eui2=AeGfsWnG9Y_SGX0icXd3dxU3knjKomNUhzuSeMqiY1SHO714M4KftCdoIu6S1Cin-o2tmee4WfRT5cbjxvukvUVI&_nc_ohc=jfcawfdxFOMQ7kNvwFnWOlv&_nc_oc=Adq2ZVf348UbhYp17gwRJPyTaeQuqq5YoQAppyqeWoxhVW4BduX-FipoCPajM_ELBBI&_nc_zt=23&_nc_ht=scontent.fdvo2-1.fna&_nc_gid=dzJp7GvIQkgOi1wg8dO5ww&_nc_ss=7b3a8&oh=00_AQVKXx5OUmR9YRXXG5Rf0xrPBDHvHCBdvZbj0WEzUNV9_g&oe=6B2D2B6F"
+                 alt="Profile picture of Rj I. Salusod"
+                 onerror="this.style.display='none'">
+        </div>
+        <h1>Rj I. Salusod</h1>
+        <p class="role">BSIT-1A Student</p>
+
+        <div class="facts">
+            <div class="fact">
+                <span>Student ID</span>
+                <strong>2026306699</strong>
+            </div>
+            <div class="fact">
+                <span>Section</span>
+                <strong>BSIT-1A</strong>
+            </div>
+            <div class="fact">
+                <span>Course</span>
+                <strong>IT 112 &ndash; Computer Programming 1</strong>
+            </div>
+        </div>
+
+        <ul class="side-links">
+            <li><a href="#profile">Student Profile</a></li>
+            <li><a href="#problem">Assigned Problem</a></li>
+            <li><a href="#code">C Source Code</a></li>
+            <li><a href="#output">Program Output</a></li>
+        </ul>
+        <a class="group-btn" href="#">Go to Group Website</a>
+    </aside>
+
+    <main>
+
+        <div class="intro">
+            <span class="tag">Individual Profile Website</span>
+            <h2>Hello, I'm Rj I. Salusod</h2>
+            <p>This page presents my student profile and my IT 112 programming activity.</p>
+        </div>
+
+        <section class="block" id="profile">
+            <span class="num">01</span>
+            <h3>Student Profile</h3>
+            <div class="profile-grid">
+                <div>
+                    <small>Full Name</small>
+                    <b>Rj I. Salusod</b>
+                </div>
+                <div>
+                    <small>Student ID</small>
+                    <b>2026306699</b>
+                </div>
+                <div>
+                    <small>Section</small>
+                    <b>BSIT-1A</b>
+                </div>
+            </div>
+        </section>
+
+        <section class="block" id="problem">
+            <span class="num">02</span>
+            <h3>Assigned Situation Problem</h3>
+            <p class="problem">
+                A store records its daily sales for 10 days. Create a program that analyzes the sales and counts how many days had sales of &#8369;5,000 or above.
+            </p>
+        </section>
+
+        <section class="block" id="code">
+            <span class="num">03</span>
+            <h3>C Source Code</h3>
+<pre>#include &lt;stdio.h&gt;
+
+int main()
+{
+    float sales[10];
+    float total = 0, average, highest, lowest;
+    float target = 5000;
+    int count = 0;
+    int i;
+
+    printf("Enter the daily sales for 10 days:\n");
+    for (i = 0; i &lt; 10; i++)
+    {
+        printf("Day %d: P", i + 1);
+        scanf("%f", &amp;sales[i]);
+    }
+
+    highest = sales[0];
+    lowest = sales[0];
+
+    for (i = 0; i &lt; 10; i++)
+    {
+        total = total + sales[i];
+
+        if (sales[i] &gt; highest)
+        {
+            highest = sales[i];
+        }
+
+        if (sales[i] &lt; lowest)
+        {
+            lowest = sales[i];
+        }
+
+        if (sales[i] &gt;= target)
+        {
+            count++;
+        }
+    }
+
+    average = total / 10;
+
+    printf("\n===== DAILY SALES =====\n");
+    for (i = 0; i &lt; 10; i++)
+    {
+        printf("Day %d: P%.2f", i + 1, sales[i]);
+        if (sales[i] &gt;= target)
+        {
+            printf("  (Met target)\n");
+        }
+        else
+        {
+            printf("  (Below target)\n");
+        }
+    }
+
+    printf("\n===== SUMMARY =====\n");
+    printf("Total sales    : P%.2f\n", total);
+    printf("Average sales  : P%.2f\n", average);
+    printf("Highest sales  : P%.2f\n", highest);
+    printf("Lowest sales   : P%.2f\n", lowest);
+    printf("Days with sales of P%.2f or above: %d\n", target, count);
+
+    return 0;
+}</pre>
+        </section>
+
+        <section class="block output" id="output">
+            <span class="num">04</span>
+            <h3>Program Output</h3>
+            <img src="https://scontent.fceb10-1.fna.fbcdn.net/v/t1.15752-9/957595779_1714467060297824_4955434419727698104_n.png?stp=dst-png&cstp=mx715x789&ctp=s715x789&_nc_cat=111&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=9f807c&_nc_eui2=AeHddBgoRRxp5pAjx8bMehijQY5cogb7HBhBjlyiBvscGIzGCbHfQC3_d6_YCDP-vSiaoAi2UXbchUiCcOA8o7XG&_nc_ohc=Qt_DVNDgIhIQ7kNvwHDTZzi&_nc_oc=Adqh3Q2ZoI4TtJst2FWthRB-IZsuA9kkctDa51g7kTB3ThYuEUGgnbB8wKEr1r-WisQ&_nc_zt=23&_nc_ht=scontent.fceb10-1.fna&_nc_ss=7b3a8&oh=03_Q7cD7AErd8nVCcpf8fb_W25Nun0e_Zb3VyVor6JRz4ymsAWn_g&oe=6B4EAD2E"
+                 alt="Screenshot of the C program output">
+            <p>Screenshot of the actual program execution</p>
+        </section>
+
+        <footer>
+            &copy; 2026 Rj I. Salusod &bull; BSIT-1A &bull; IT 112 &ndash; Computer Programming 1
+        </footer>
+
+    </main>
+
+</body>
+</html>
